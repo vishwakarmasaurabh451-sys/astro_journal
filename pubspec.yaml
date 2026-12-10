@@ -1,0 +1,57 @@
+name: astro_journal
+description: "Pixel-accurate Flutter implementation of the Home, Journal and Insights screens (Figma UI assignment)."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  bloc_test: ^10.0.0
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+
+  fonts:
+    - family: Geist
+      fonts:
+        - asset: assets/fonts/Geist-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Geist-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Geist-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Geist-Bold.ttf
+          weight: 700
+    - family: Satoshi
+      fonts:
+        - asset: assets/fonts/Satoshi-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Satoshi-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Satoshi-Bold.ttf
+          weight: 700
+    - family: Chillax
+      fonts:
+        - asset: assets/fonts/Chillax-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Chillax-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Chillax-Semibold.ttf
+          weight: 600
+    - family: Oswald
+      fonts:
+        - asset: assets/fonts/Oswald-Variable.ttf
