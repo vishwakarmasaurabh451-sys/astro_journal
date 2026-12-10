@@ -13,6 +13,15 @@ Full-length captures: [Home](docs/screenshots/home_full.png) ·
 [Insights](docs/screenshots/insights_full.png)
 Walkthrough (navigation, interactions, animations): [`docs/demo.gif`](docs/demo.gif)
 
+## Screen recording & APK
+
+The device screen recording and the installable Android APK are in this Google Drive folder:
+
+**https://drive.google.com/drive/folders/1j1t-jtwtlQP1a-SPGazYTfVnCxoKO69R**
+
+To install the APK on an Android phone, download it and open it. You may need to
+allow "Install unknown apps" for your browser or file manager.
+
 ---
 
 ## 1. Versions
