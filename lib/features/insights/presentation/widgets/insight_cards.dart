@@ -197,7 +197,7 @@ class FunFactsCard extends StatelessWidget {
   }
 }
 
-class DestinySection extends StatelessWidget {
+class DestinySection extends StatefulWidget {
   const DestinySection({
     super.key,
     required this.number,
@@ -208,7 +208,80 @@ class DestinySection extends StatelessWidget {
   final String archetype;
 
   @override
+  State<DestinySection> createState() => _DestinySectionState();
+}
+
+class _DestinySectionState extends State<DestinySection>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _reveal = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1200),
+  );
+  late final Animation<double> _count = CurvedAnimation(
+    parent: _reveal,
+    curve: const Interval(0, 0.75, curve: Curves.easeOutCubic),
+  );
+  late final Animation<double> _pop = CurvedAnimation(
+    parent: _reveal,
+    curve: const Interval(0.1, 0.8, curve: Curves.elasticOut),
+  );
+  late final Animation<double> _caption = CurvedAnimation(
+    parent: _reveal,
+    curve: const Interval(0.55, 1, curve: Curves.easeOut),
+  );
+
+  ScrollPosition? _position;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _position?.removeListener(_scheduleCheck);
+    _position = Scrollable.maybeOf(context)?.position;
+    _position?.addListener(_scheduleCheck);
+    _scheduleCheck();
+  }
+
+  bool _checkScheduled = false;
+
+  void _scheduleCheck() {
+    if (_checkScheduled) return;
+    _checkScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkScheduled = false;
+      _checkVisible();
+    });
+  }
+
+  void _checkVisible() {
+    if (!mounted || _reveal.isAnimating || _reveal.isCompleted) return;
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize || !box.attached) return;
+    final top = box.localToGlobal(Offset.zero).dy;
+    final screen = MediaQuery.sizeOf(context).height;
+    if (top + box.size.height * 0.25 < screen) {
+      _position?.removeListener(_scheduleCheck);
+      _reveal.forward();
+    }
+  }
+
+  @override
+  void didUpdateWidget(DestinySection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.number != widget.number && _reveal.isCompleted) {
+      _reveal.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _position?.removeListener(_scheduleCheck);
+    _reveal.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final number = widget.number;
     return SizedBox(
       width: 402.r,
       height: 300.r,
@@ -224,18 +297,41 @@ class DestinySection extends StatelessWidget {
             top: 56.r,
             width: 60.r,
             height: 40.r,
-            child: Center(child: Text('$number', style: AppText.destinyNumber)),
+            child: AnimatedBuilder(
+              animation: _reveal,
+              builder: (context, _) {
+                final shown = (1 + (number - 1) * _count.value).round();
+                return Opacity(
+                  opacity: _count.value.clamp(0, 1),
+                  child: Transform.scale(
+                    scale: 0.4 + 0.6 * _pop.value,
+                    child: Center(
+                      child: Text('$shown', style: AppText.destinyNumber),
+                    ),
+                  ),
+                );
+              },
+            ),
           ),
           Positioned(
             left: 0,
             right: 0,
             top: 241.1.r,
-            child: Column(
-              children: [
-                Text('Destiny Number $number', style: AppText.destinyTitle),
-                SizedBox(height: 1.r),
-                Text(archetype, style: AppText.destinySubtitle),
-              ],
+            child: FadeTransition(
+              opacity: _caption,
+              child: SlideTransition(
+                position: Tween(
+                  begin: const Offset(0, 0.25),
+                  end: Offset.zero,
+                ).animate(_caption),
+                child: Column(
+                  children: [
+                    Text('Destiny Number $number', style: AppText.destinyTitle),
+                    SizedBox(height: 1.r),
+                    Text(widget.archetype, style: AppText.destinySubtitle),
+                  ],
+                ),
+              ),
             ),
           ),
         ],

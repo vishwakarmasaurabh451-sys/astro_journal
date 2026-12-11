@@ -7,6 +7,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/design_image.dart';
 import '../../../../core/widgets/line_icons.dart';
 import '../../../../core/widgets/pressable.dart';
+import '../../../../core/widgets/shimmer_sweep.dart';
 
 class NoGoalsCard extends StatelessWidget {
   const NoGoalsCard({super.key, this.onCreateGoal});
@@ -41,24 +42,27 @@ class NoGoalsCard extends StatelessWidget {
             child: Pressable(
               onTap: onCreateGoal,
               semanticLabel: 'Create your goal',
-              child: Container(
-                width: 271.r,
-                height: 35.r,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(17.5.r),
-                  border: Border.all(color: AppColors.white, width: 1.r),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const PlusIcon(
-                      size: 11.5,
-                      color: AppColors.white,
-                      stroke: 1.5,
-                    ),
-                    SizedBox(width: 8.r),
-                    Text('Create Your Goal', style: AppText.outlineButton),
-                  ],
+              child: ShimmerSweep(
+                borderRadius: BorderRadius.circular(17.5.r),
+                child: Container(
+                  width: 271.r,
+                  height: 35.r,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(17.5.r),
+                    border: Border.all(color: AppColors.white, width: 1.r),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const PlusIcon(
+                        size: 11.5,
+                        color: AppColors.white,
+                        stroke: 1.5,
+                      ),
+                      SizedBox(width: 8.r),
+                      Text('Create Your Goal', style: AppText.outlineButton),
+                    ],
+                  ),
                 ),
               ),
             ),

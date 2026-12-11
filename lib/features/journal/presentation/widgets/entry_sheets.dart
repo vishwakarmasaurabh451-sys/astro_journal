@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/responsive/design_scale.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../domain/entities/journal_entry.dart';
 
 typedef NewEntry = ({String title, String body});
 
@@ -15,31 +13,6 @@ Future<NewEntry?> showAddEntrySheet(BuildContext context) {
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     builder: (_) => const _AddEntrySheet(),
-  );
-}
-
-Future<void> showEntryDetailSheet(BuildContext context, JournalEntry entry) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: Colors.transparent,
-    builder: (_) => _SheetFrame(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            DateFormat('EEEE, d MMMM · hh:mm a').format(entry.createdAt),
-            style: AppText.entryTime.copyWith(fontSize: 12.r),
-          ),
-          SizedBox(height: 8.r),
-          Text(entry.title, style: AppText.recentEntries),
-          SizedBox(height: 12.r),
-          Text(entry.body, style: AppText.guidanceBody(AppColors.body)),
-        ],
-      ),
-    ),
   );
 }
 

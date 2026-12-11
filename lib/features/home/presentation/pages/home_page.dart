@@ -5,9 +5,8 @@ import '../../../../core/responsive/design_scale.dart';
 import '../../../../core/responsive/screen_insets.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/fade_slide_in.dart';
-import '../../../../core/widgets/journal_cover.dart';
+import '../../../../core/widgets/openable_journal.dart';
 import '../../../../core/widgets/numerology_card.dart';
-import '../../../../core/widgets/pressable.dart';
 import '../../../../core/widgets/section_title.dart';
 import '../../../navigation/presentation/cubit/navigation_cubit.dart';
 import '../../domain/entities/age_breakdown.dart';
@@ -173,12 +172,7 @@ class _Content extends StatelessWidget {
           gap: 6.56,
           child: Padding(
             padding: EdgeInsets.only(left: 8.r),
-            child: Pressable(
-              onTap: () => nav.select(AppTab.journal),
-              pressedScale: 0.98,
-              semanticLabel: 'Open your journal',
-              child: const JournalCover(),
-            ),
+            child: OpenableJournal(onOpened: () => nav.select(AppTab.journal)),
           ),
         ),
       ],

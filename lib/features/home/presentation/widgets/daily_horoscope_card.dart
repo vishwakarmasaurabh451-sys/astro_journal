@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -25,15 +28,40 @@ class DailyHoroscopeCard extends StatefulWidget {
 }
 
 class _DailyHoroscopeCardState extends State<DailyHoroscopeCard>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _float = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 3200),
+    duration: const Duration(milliseconds: 4800),
   )..repeat(reverse: true);
+
+  static const _spinPeriod = Duration(milliseconds: 7000);
+  static const _spinTurn = Duration(milliseconds: 1600);
+  late final AnimationController _spin = AnimationController(
+    vsync: this,
+    duration: _spinPeriod,
+  );
+  late final Animation<double> _turn = CurvedAnimation(
+    parent: _spin,
+    curve: Interval(
+      0,
+      _spinTurn.inMilliseconds / _spinPeriod.inMilliseconds,
+      curve: Curves.easeInOutCubic,
+    ),
+  );
+
+  Timer? _startSpin;
+
+  @override
+  void initState() {
+    super.initState();
+    _startSpin = Timer(const Duration(milliseconds: 4000), _spin.repeat);
+  }
 
   @override
   void dispose() {
+    _startSpin?.cancel();
     _float.dispose();
+    _spin.dispose();
     super.dispose();
   }
 
@@ -59,14 +87,28 @@ class _DailyHoroscopeCardState extends State<DailyHoroscopeCard>
               left: 222.r,
               top: -37.r,
               child: AnimatedBuilder(
-                animation: _float,
-                builder: (context, child) => Transform.translate(
-                  offset: Offset(
-                    0,
-                    -3.r * Curves.easeInOut.transform(_float.value),
-                  ),
-                  child: child,
-                ),
+                animation: Listenable.merge([_float, _turn]),
+                builder: (context, child) {
+                  final bob = Curves.easeInOutSine.transform(_float.value);
+                  final angle = _turn.value * 2 * math.pi;
+                  final glint = math.sin(_turn.value * math.pi).abs();
+                  return Transform.translate(
+                    offset: Offset(0, -6.r * bob),
+                    child: Transform(
+                      alignment: Alignment.center,
+                      transform: Matrix4.identity()
+                        ..setEntry(3, 2, 0.0015)
+                        ..rotateY(angle),
+                      child: ColorFiltered(
+                        colorFilter: ColorFilter.mode(
+                          Colors.white.withValues(alpha: 0.35 * glint),
+                          BlendMode.srcATop,
+                        ),
+                        child: child,
+                      ),
+                    ),
+                  );
+                },
                 child: const DesignImage(
                   AppAssets.homeGeminiCoin,
                   width: 115,

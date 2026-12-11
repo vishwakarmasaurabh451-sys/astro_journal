@@ -1,7 +1,10 @@
 import 'package:astro_journal/app/app.dart';
 import 'package:astro_journal/app/dependencies.dart';
-import 'package:astro_journal/core/widgets/journal_cover.dart';
 import 'package:astro_journal/features/insights/presentation/widgets/insight_cards.dart';
+import 'package:astro_journal/features/journal/presentation/pages/journal_entry_detail_page.dart';
+import 'package:astro_journal/features/journal/presentation/pages/journal_page.dart';
+import 'package:astro_journal/features/journal/presentation/widgets/journal_entry_card.dart';
+import 'package:astro_journal/core/widgets/openable_journal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -73,7 +76,7 @@ void main() {
       const Offset(0, -1400),
     );
     await _pumpFor(tester);
-    await tester.tap(find.byType(JournalCover));
+    await tester.tap(find.byType(OpenableJournal));
     await _pumpFor(tester);
     expect(find.text('A Space To Be You'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
@@ -90,6 +93,87 @@ void main() {
     await _pumpFor(tester);
     expect(find.text('New Beginnings'), findsOneWidget);
     expect(find.text('A Day To Remember'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the journal book opens to today’s page and closes again', (
+    tester,
+  ) async {
+    await _boot(tester);
+    await tester.tap(_navTab('Journal'));
+    await _pumpFor(tester);
+    expect(find.text('Today’s Page'), findsNothing);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(JournalPage),
+        matching: find.byType(OpenableJournal),
+      ),
+    );
+    await _pumpFor(tester);
+    expect(find.text('Today’s Page'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('Write an entry'));
+    await _pumpFor(tester);
+    expect(find.byType(BottomSheet), findsOneWidget);
+    await tester.tapAt(const Offset(200, 40));
+    await _pumpFor(tester);
+
+    await tester.tap(find.text('Today’s Page'));
+    await _pumpFor(tester);
+    expect(find.text('Today’s Page'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('tapping an entry flies it into the detail page and back', (
+    tester,
+  ) async {
+    await _boot(tester);
+    await tester.tap(_navTab('Journal'));
+    await _pumpFor(tester);
+
+    await tester.tap(
+      find.widgetWithText(JournalEntryCard, 'A Day To Remember'),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.byType(Hero), findsWidgets);
+    await _pumpFor(tester);
+    expect(find.byType(JournalEntryDetailPage), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(
+      find.descendant(
+        of: find.byType(JournalEntryDetailPage),
+        matching: find.text('Journal'),
+      ),
+    );
+    await _pumpFor(tester);
+    expect(find.byType(JournalEntryDetailPage), findsNothing);
+    expect(find.text('Recent Entries'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Destiny number counts up once scrolled into view', (
+    tester,
+  ) async {
+    await _boot(tester);
+    await tester.tap(_navTab('Insights'));
+    await _pumpFor(tester);
+    final destiny = find.byType(DestinySection);
+    final number = tester.widget<DestinySection>(destiny).number;
+
+    expect(
+      find.descendant(of: destiny, matching: find.text('$number')),
+      findsNothing,
+    );
+    await tester.ensureVisible(destiny);
+    await _pumpFor(tester);
+    expect(
+      find.descendant(of: destiny, matching: find.text('$number')),
+      findsOneWidget,
+    );
     await tester.pumpWidget(const SizedBox());
   });
 

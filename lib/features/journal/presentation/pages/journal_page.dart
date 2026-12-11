@@ -8,12 +8,13 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/design_image.dart';
 import '../../../../core/widgets/fade_slide_in.dart';
-import '../../../../core/widgets/journal_cover.dart';
 import '../../../../core/widgets/line_icons.dart';
+import '../../../../core/widgets/openable_journal.dart';
 import '../../../../core/widgets/ornaments.dart';
 import '../../../../core/widgets/pressable.dart';
 import '../cubit/journal_cubit.dart';
 import '../widgets/entry_sheets.dart';
+import 'journal_entry_detail_page.dart';
 import '../widgets/journal_entry_card.dart';
 import '../widgets/month_selector.dart';
 
@@ -82,7 +83,7 @@ class JournalPage extends StatelessWidget {
                     index: 1,
                     child: Padding(
                       padding: EdgeInsets.only(left: 6.r),
-                      child: const JournalCover(),
+                      child: OpenableJournal(onWrite: () => _addEntry(context)),
                     ),
                   ),
                   SizedBox(height: 5.r),
@@ -221,7 +222,9 @@ class _MonthEntries extends StatelessWidget {
               padding: EdgeInsets.only(left: 24.r, right: 26.r),
               child: JournalEntryCard(
                 entry: entries[i],
-                onTap: () => showEntryDetailSheet(context, entries[i]),
+                onTap: () => Navigator.of(
+                  context,
+                ).push(JournalEntryDetailPage.route(entries[i])),
               ),
             ),
           ),

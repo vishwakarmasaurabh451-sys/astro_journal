@@ -139,9 +139,58 @@ switches, rotation and resizing keep their state.
    underline from the centre, auto-scroll, and every reading text cross-fades. The
    lucky number pops in.
 5. **Ambient motion.** The Insights constellation ring rotates slowly, the lion
-   “breathes”, sign bubbles pop in staggered, and the Gemini coin floats gently.
+   “breathes”, sign bubbles pop in staggered, and the Gemini coin floats slowly
+   (4.8 s bob) and every 7 s turns once in 3D like a real coin, catching the light
+   as it spins.
 6. **Press feedback.** Cards and buttons scale down slightly on press, with a
    selection haptic.
+7. **Hero entry transition (Journal).** Tapping a journal entry card flies the card
+   (`Hero`) from the list to the top of a full-screen entry page, while the page
+   fades in; the full text then slides in beneath it. Back reverses the flight.
+8. **Call-to-action shimmer (Home).** A soft band of light sweeps across the
+   “Create Your Goal” button every few seconds (`ShimmerSweep`), drawing the eye
+   to the empty state’s primary action without changing its layout.
+9. **Destiny Number reveal (Insights).** When the destiny illustration first
+   scrolls into view, the number counts up and pops into the ring with an elastic
+   scale, then the “Destiny Number · archetype” caption fades up.
+10. **Opening journal book (Home + Journal).** One shared widget
+    (`OpenableJournal`) on both screens. While closed, the cover *peeks*: every
+    6.5 s it lifts slightly on the spiral spine and drops shut with a small
+    bounce, hinting that the book opens. Tapping swings the cover fully open in
+    3D (`Matrix4` perspective + `rotateY`). The cover darkens as it turns and its
+    shadow lifts off the page, then “Today’s Page” fades in with a
+    **Write an entry** button. On Journal, tapping the page closes the book. On
+    Home, the book opens and then hands over to the Journal tab. At rest, the
+    original artwork is drawn untouched, so both screens still match Figma.
+
+### Where the animations are
+
+Captured on a real device (Moto G96 5G, release build). The red outline marks
+where the animation is on the screen, and the frames after it show the motion.
+
+**Home: “Create Your Goal” light sweep**
+
+<img src="docs/animations/home_cta_shimmer.jpg" width="640">
+
+**Home: Gemini coin spin**
+
+<img src="docs/animations/home_coin_spin.jpg" width="400">
+
+**Home: journal book peek, then tap to open and go to the Journal tab**
+
+<img src="docs/animations/home_book.jpg" width="760">
+
+**Journal: book cover opens to Today’s Page**
+
+<img src="docs/animations/journal_book_open.jpg" width="640">
+
+**Journal: entry card Hero transition to the entry page**
+
+<img src="docs/animations/journal_hero.jpg" width="640">
+
+**Insights: Destiny Number counts up when scrolled into view**
+
+<img src="docs/animations/insights_destiny.jpg" width="640">
 
 ---
 
